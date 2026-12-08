@@ -1,6 +1,6 @@
-iniconfig==2.1.0
-maturin==1.11.5
-packaging==25.0
-pluggy==1.6.0
-Pygments==2.20.0
-pytest==9.0.3
+iniconfig==2.3.1
+maturin==1.16.0
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
