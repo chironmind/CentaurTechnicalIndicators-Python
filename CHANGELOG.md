@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ---
 
+## [Unreleased]
+
+### Changed
+- Bumped PyO3 from 0.29 to 0.30.1. PyO3 0.30 supports Python 3.15 and builds for PyPy 3.12.
+  No change to the Python API.
+- Raised `rust-version` in `Cargo.toml` from 1.83 to 1.85, the minimum PyO3 0.30 requires
+  (no impact on prebuilt wheels; relevant only when building from source).
+
+---
+
 ## [1.3.1] - 2026-06-21
 
 ### Security
