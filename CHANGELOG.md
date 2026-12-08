@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+- Python 3.15 support: the test suite now runs on Python 3.15 in CI, and the package
+  classifiers declare it.
+
+### Changed
+- Bumped PyO3 from 0.29 to 0.30.1. PyO3 0.30 supports Python 3.15 and builds for PyPy 3.12.
+  No change to the Python API.
+- Raised `rust-version` in `Cargo.toml` from 1.83 to 1.85, the minimum PyO3 0.30 requires
+  (no impact on prebuilt wheels; relevant only when building from source).
+
+---
+
+## [1.3.1] - 2026-06-21
+
 ### Security
 - Bumped test-only tooling: pytest 8.4.1 → 9.0.3 (resolves GHSA-6w46-j5rx-g56g, vulnerable tmpdir
   handling) and Pygments 2.19.2 → 2.20.0 (resolves GHSA-5239-wwwm-4pmq, ReDoS in the GUID-matching

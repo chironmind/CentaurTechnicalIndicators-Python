@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # Keep the GitHub Actions pinned in CI.yml / python-package.yml current.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # These three run only in the release job, which a pull request's CI never
+    # runs. They are bumped at a release cut (docs/BACKLOG.md, B27); remove
+    # these entries then.
+    ignore:
+      - dependency-name: "actions/download-artifact"
+      - dependency-name: "actions/attest-build-provenance"
+      - dependency-name: "astral-sh/setup-uv"
+
+  # Keep PyO3 and the other crates in Cargo.toml / Cargo.lock current.
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+
+  # Keep the tool pins in requirements.txt / test_requirements.txt current.
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5

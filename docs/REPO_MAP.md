@@ -9,7 +9,8 @@ Quick orientation for contributors and coding agents working in `CentaurTechnica
 - `assets/`: Supporting artifacts (documentation assets, banner images).
 - `.github/workflows/`: CI workflows (PR validation, release pipeline).
 - `docs/`: internal knowledge base (excluded from the sdist, never shipped) — see
-  [`docs/README.md`](README.md). Holds `REPO_MAP.md` (this file), `technical_decisions/`
+  [`docs/README.md`](README.md). Holds `REPO_MAP.md` (this file), [`ROADMAP.md`](ROADMAP.md) and
+  [`BACKLOG.md`](BACKLOG.md) (the open work, in release order), `technical_decisions/`
   (the 1.3.0 [decision record](technical_decisions/DECISIONS-1.3.0.md) + the
   [`2.0.0.md`](technical_decisions/2.0.0.md) breaking-change backlog), and `implementation_decisions/`
   (the master plan, the twelve slice briefs, and the resume/state doc).
