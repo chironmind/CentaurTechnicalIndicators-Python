@@ -9,6 +9,9 @@ Specs, decisions, and the full implementation history for `CentaurTechnicalIndic
 3. The decision records in `technical_decisions/` and the plan + slice briefs in
    `implementation_decisions/`, as the task requires.
 
+## Open work
+- `ROADMAP.md` — releases in priority order. `BACKLOG.md` — the entry behind each roadmap line.
+
 ## technical_decisions/ — decision records
 - `DECISIONS-1.3.0.md` — the 1.3.0 release decision record: scope (incl. the `basic_indicators`
   out-of-scope call), gate + favorable-move semantics, the inherited-fix inventory, DX/packaging
