@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+### Added
+- Python 3.15 support: the test suite now runs on Python 3.15 in CI, and the package
+  classifiers declare it.
+
 ### Changed
 - Bumped PyO3 from 0.29 to 0.30.1. PyO3 0.30 supports Python 3.15 and builds for PyPy 3.12.
   No change to the Python API.
