@@ -2,7 +2,7 @@
 type: implementation-plan
 title: "Release 1.3.1 — Dependabot security patch (PyO3 0.29 + test-dep bumps)"
 status: done  # implemented + merged (Wave A #44/#45/#46); Final cut → PR #47; all 6 Dependabot alerts fixed
-baseline: "Repo chironmind/CentaurTechnicalIndicators-Python @ main bf8353c (v1.3.0 cut, live on PyPI) — this repo's worktree at ~/Projects/CentaurTechnicalIndicators-Python, NOT crt-research-engine or any sibling tree. Cargo.toml [package] version = 1.3.0; pyo3 = \"0.25.0\" (Cargo.lock 0.25.1); test_requirements.txt pytest==8.4.1 / Pygments==2.19.2; CHANGELOG top is [1.3.0] (no [Unreleased] heading)."
+baseline: "Repo chironmind/CentaurTechnicalIndicators-Python @ main bf8353c (v1.3.0 cut, live on PyPI) — this repo's own worktree, not any sibling tree. Cargo.toml [package] version = 1.3.0; pyo3 = \"0.25.0\" (Cargo.lock 0.25.1); test_requirements.txt pytest==8.4.1 / Pygments==2.19.2; CHANGELOG top is [1.3.0] (no [Unreleased] heading)."
 integration_branch: "none — PRs target main directly; the release cut promotes [Unreleased] (see AGENTS.md → Worktree & isolation)"
 related:
   - "[[IMPLEMENTATION_PLAN]]"
@@ -112,9 +112,9 @@ batch inherits them. Deltas specific to *this* plan:
 - **Tag = auto-publish; the tag push *is* the approval point.** There is **no in-CI manual
   gate**: `CI.yml`'s `release` job runs `uv publish` to PyPI automatically on any pushed tag
   (`if: startsWith(github.ref, 'refs/tags/')`, `CI.yml` ~L191–213). So **creating/pushing the
-  `v1.3.1` tag is itself the publish decision** and needs explicit human go-ahead (workspace
-  `~/Projects/CLAUDE.md` → "Execution & approval notes": *"Publishing/deploying always needs
-  explicit approval"* — the **repo-local** `CLAUDE.md` has no such section). The Final batch
+  `v1.3.1` tag is itself the publish decision** and needs explicit human go-ahead (the maintainer's
+  standing rule: *"Publishing/deploying always needs explicit approval"* — the **repo-local**
+  `CLAUDE.md` has no such section). The Final batch
   prepares the cut and **does not push the tag autonomously**.
 - **Ghost-alert dismissal is an out-of-repo action** (`gh api` PATCH of alert state), not a
   file edit. It is reversible and within policy (it touches no CI/governance file). It runs
