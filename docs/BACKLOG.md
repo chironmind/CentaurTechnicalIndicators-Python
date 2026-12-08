@@ -293,8 +293,10 @@ summary: The one list of open work on the Python bindings. Each entry has a prio
 ### What is known
 - `CI.yml` builds wheels for Linux (manylinux and musllinux), Windows and macOS, and the
   classifiers declare Python 3.10 to 3.14.
-- PyO3 0.29 supports abi3 wheels (one wheel for each platform, for every Python version) and
+- PyO3 supports abi3 wheels (one wheel for each platform, for every Python version) and
   builds for free-threaded CPython.
+- B26 covers a nearer question: the wheels CI already builds for interpreters that nothing
+  tests.
 
 ### What is still missing
 - The audit: which platform and Python version pairs have a wheel.
@@ -470,3 +472,35 @@ summary: The one list of open work on the Python bindings. Each entry has a prio
 
 ### What is still missing
 - The maintainer's approval of the workflow, and of pull requests opened by a bot.
+
+## B26 · Wheels are built for interpreters nothing tests or declares
+
+- Priority: Now
+- Status: open
+- Date: 2026-12-08
+- Release: 1.4.0
+- Source: the CI failure on `main` of 2026-12-08
+
+### What is known
+- The wheel jobs in `CI.yml` pass `--find-interpreter`, so they build a wheel for every
+  interpreter the build image carries. The list changes when the image does.
+- On 2026-12-08 the Linux images carried CPython 3.10 to 3.15, free-threaded 3.14t and
+  3.15t, PyPy 3.11 and, on most targets, PyPy 3.12. In October they stopped at 3.14, 3.14t
+  and PyPy 3.11.
+- PyPy 3.12 arriving in the images broke eight Linux wheel jobs, because PyO3 0.29.0 does
+  not compile for it. PyO3 0.30.1 does, and the test suite passes under PyPy 3.12 on Linux
+  x86_64.
+- The release job needs every wheel job, so one interpreter that fails to build blocks the
+  whole release.
+- The tests run on CPython 3.10 to 3.14, and the classifiers declare the same range. A
+  release would also publish the 3.15, free-threaded and PyPy wheels, which no CI job
+  imports or tests.
+- Python 3.10 reached end of life on 2026-10-01. `requires-python` is still `>=3.10`.
+- B15 is the wider audit of the wheel matrix.
+
+### What is still missing
+- The maintainer's choice: a fixed interpreter list in `CI.yml`, or keep following the
+  image.
+- The maintainer's choice of which of the free-threaded and PyPy wheels to publish, and
+  whether CI must test a wheel before it is published.
+- The maintainer's choice of when to drop Python 3.10.
