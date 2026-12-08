@@ -292,7 +292,7 @@ summary: The one list of open work on the Python bindings. Each entry has a prio
 
 ### What is known
 - `CI.yml` builds wheels for Linux (manylinux and musllinux), Windows and macOS, and the
-  classifiers declare Python 3.10 to 3.14.
+  classifiers declare Python 3.10 to 3.15.
 - PyO3 supports abi3 wheels (one wheel for each platform, for every Python version) and
   builds for free-threaded CPython.
 - B26 covers a nearer question: the wheels CI already builds for interpreters that nothing
@@ -445,7 +445,7 @@ summary: The one list of open work on the Python bindings. Each entry has a prio
 
 ### What is known
 - `CI.yml` runs its `verify` job on Python 3.12 only. `python-package.yml` runs the tests on
-  Python 3.10 to 3.14.
+  Python 3.10 to 3.15.
 - The release job in `CI.yml` needs `verify`, not the other workflow. A failure on another
   Python version does not block a release.
 - The May branch moved the five-version matrix into `verify` and deleted
@@ -469,6 +469,8 @@ summary: The one list of open work on the Python bindings. Each entry has a prio
   checklist.
 - It uses shell, `curl`, `jq` and `gh`, and no third-party Action. A run that finds its pull
   request already open does nothing.
+- Since 2026-12-08 Dependabot checks the cargo dependencies once a month, the core
+  included. Its pull request carries no reviewer's checklist.
 
 ### What is still missing
 - The maintainer's approval of the workflow, and of pull requests opened by a bot.
@@ -492,9 +494,9 @@ summary: The one list of open work on the Python bindings. Each entry has a prio
   x86_64.
 - The release job needs every wheel job, so one interpreter that fails to build blocks the
   whole release.
-- The tests run on CPython 3.10 to 3.14, and the classifiers declare the same range. A
-  release would also publish the 3.15, free-threaded and PyPy wheels, which no CI job
-  imports or tests.
+- The tests run on CPython 3.10 to 3.15, and the classifiers declare the same range. A
+  release would also publish the free-threaded and PyPy wheels, which no CI job imports or
+  tests.
 - Python 3.10 reached end of life on 2026-10-01. `requires-python` is still `>=3.10`.
 - B15 is the wider audit of the wheel matrix.
 
@@ -504,3 +506,33 @@ summary: The one list of open work on the Python bindings. Each entry has a prio
 - The maintainer's choice of which of the free-threaded and PyPy wheels to publish, and
   whether CI must test a wheel before it is published.
 - The maintainer's choice of when to drop Python 3.10.
+
+## B27 · Release-job actions are behind
+
+- Priority: Now
+- Status: open
+- Date: 2026-12-08
+- Release: 1.4.0
+- Source: a dependency audit on 2026-12-08
+
+### What is known
+- Three actions run only in the `release` job of `CI.yml`, which starts on a tag or a manual
+  run: `actions/download-artifact` at v6 (newest v8), `actions/attest-build-provenance` at
+  v3 (newest v4) and `astral-sh/setup-uv` at v7 (newest v10.4.2).
+- A pull request's CI never runs that job, so a bump there cannot be proven before a
+  release. A failure on a tag means cutting the tag again.
+- `setup-uv` has published no major tag since v8. It is pinned by a full version tag or a
+  commit hash.
+- From v4, `attest-build-provenance` is a wrapper around `actions/attest`.
+- From v8, `download-artifact` fails on a hash mismatch, where it used to warn.
+- The other actions moved to their newest majors on 2026-12-08. The release job now
+  downloads artifacts that `upload-artifact` v7 uploaded, and no release has run since.
+- `.github/dependabot.yml` ignores these three, so Dependabot opens no pull request for
+  them.
+
+### What is still missing
+- The bump, at the next release cut, with the three `ignore` entries removed from
+  `.github/dependabot.yml`.
+- The maintainer's choice of proof: trust the first tag run, or first start the workflow by
+  hand on a branch. A manual run publishes nothing, but it writes public build
+  attestations.
