@@ -18,6 +18,7 @@ binding-only patch may move the patch digit alone, and a security patch ships at
    - The placeholder email out of the package metadata (B3)
    - Enum drift tests against the core (B4)
    - The interpreters the wheels are built for, decided (B26)
+   - The release job's actions updated at the release cut (B27)
 2. 1.5.0: follows core 1.5
    - Core 1.5.0 (B5)
    - String matching handed to the core's `FromStr` (B6)
